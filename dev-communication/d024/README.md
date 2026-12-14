@@ -138,5 +138,4 @@ The script requires all 110 metrics files and checks the matching histories. It 
 
 - **Pilot submitted:** job `1780022`, tasks 25, 30, 40, 50 (seed 6, twelve learners), QoS `high_dept_dms`, one `a100_20g` slice each.
 - **Pending (`Priority`):** all 16 `a100_20g` slices are held by another user's jobs. Slurm estimates a start on 15 December at 19:04.
-- **Archive check:** `report.py archive` fails on the cluster's Python 3.11, because argparse rejects an empty `ids` list when `choices` is set. The same check on this commit elsewhere validated 35 runs and reproduced the four estimates. Fixed in `report.py` by validating task IDs manually. `check` with task IDs was unaffected.
 - **Next:** run `report.py check 25 30 40 50` after the pilot, then release the remaining 71 tasks.
