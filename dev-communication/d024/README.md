@@ -2,7 +2,7 @@
 
 **For Azadeh · 13 December 2026 · Planned R4 follow-up for TMLR Section 3**
 
-Please run **75 new 200-epoch training jobs** and reuse **35 archived runs**. Each job trains a whole ResNet-32 cohort on one GPU. The [manifest](runs.csv) specifies every input and output. The [launcher](launch.sbatch) selects only the new jobs. The [analysis](report.py) checks the archive before launch and computes the paired comparisons after training.
+Please run **75 new 200-epoch training jobs** and reuse **35 archived runs**. Each job trains a whole ResNet-32 cohort on one 20 GB A100 MIG slice. The [manifest](runs.csv) specifies every input and output. The [launcher](launch.sbatch) selects only the new jobs. The [analysis](report.py) checks the archive before launch and computes the paired comparisons after training.
 
 ## What we want to learn
 
@@ -24,20 +24,26 @@ In a sequential sweep, each learner refreshes its prediction after it updates. L
 
 A seed identifies one cohort initialization and minibatch order within a given cohort size. Each pair compares the two schedules at the same seed. Use that seed across both teacher choices as well.
 
-| K | Teacher choice | Reuse synchronous | Reuse sequential | New synchronous | New sequential | New jobs | Est. GPU-hours |
+| K | Teacher choice | Reuse synchronous | Reuse sequential | New synchronous | New sequential | New jobs | Est. MIG slice-hours |
 |---:|---|---|---|---|---|---:|---:|
-| 12 | All 11 | 1–5 | — | 6–10 | 1–10 | 15 | 183.1 |
-| 8 | All 7 | 1–5 | 1–5 | 6–10 | 6–10 | 10 | 51.5 |
-| 8 | One rotating | 1–5 | 1–5 | 6–10 | 6–10 | 10 | 46.7 |
-| 12 | One rotating | — | — | 1–10 | 1–10 | 20 | 140.0 |
-| 2 | Sole peer | 1–5 | 1–5 | 6–15 | 6–15 | 20 | 24.4 |
-| | **Total** | **20** | **15** | **35** | **40** | **75** | **445.6** |
+| 12 | All 11 | 1–5 | — | 6–10 | 1–10 | 15 | 226.1 |
+| 8 | All 7 | 1–5 | 1–5 | 6–10 | 6–10 | 10 | 63.6 |
+| 8 | One rotating | 1–5 | 1–5 | 6–10 | 6–10 | 10 | 57.6 |
+| 12 | One rotating | — | — | 1–10 | 1–10 | 20 | 172.8 |
+| 2 | Sole peer | 1–5 | 1–5 | 6–15 | 6–15 | 20 | 30.1 |
+| | **Total** | **20** | **15** | **35** | **40** | **75** | **550.2** |
 
 The entries in the four schedule columns are **seed ranges**. At two learners the sole peer is always the same. There is no separate rotating condition. The complete design has 55 pairs. Keep these seed counts fixed regardless of interim accuracy. If resources run out, report the missing task IDs and resume those IDs when possible.
 
 **Archive selection.** Blank task IDs in the manifest mean reuse. For synchronous runs, use [R1](../../results/suite/r1_pairs/) at two learners and [M1](../../results/suite/m1_headline/) at eight. Their sequential counterparts are in [R4](../../results/suite/r4_update_order/). All carry `d001`. Use the five [M7](../../results/suite/m7_topology/) `d011` synchronous full-peer runs at twelve learners. M3 repeats those seed numbers and contributes no additional pairs. The brief R5b probes and runs with independent per-minibatch draws do not implement this protocol. Preserve all archived files.
 
-**Budget.** Allow about **446 GPU-hours**, or **550 with headroom**. For two and eight learners we averaged the sum of `epoch_seconds` over five archived jobs per configuration. For twelve learners the observed full-peer synchronous mean was 10.12 hours. Applying the eight-learner sequential/synchronous ratio gives 13.25 hours per sequential job. For rotating peers we scaled the eight-learner times by 12/8 to get 6.03 and 7.97 hours. These estimates omit queueing, startup and repeated work after preemption. Record the actual GPU model and allocation time.
+### MIG time budget
+
+Plan for **about 550 MIG slice-hours** across the 75 new jobs. Allow **660 slice-hours** for variation, checkpointing and retries. One slice-hour means one 20 GB A100 slice occupied for one hour. With four initial tasks followed by up to six tasks at a time, expect roughly **4¼ days** if slices are continuously available. Queueing and the pause to check the first four jobs add to elapsed time.
+
+The [six R8 runs](../../results/suite/r7_partial_supervision/) tagged `d023` averaged 7.44 hours (7.21–7.76) over 200 epochs, using the sum of `epoch_seconds`. For comparison, the five [M7 fixed-pair runs](../../results/suite/m7_topology/) labeled `topo-clusters2` averaged 6.03 hours. Both trained 12 ResNet-32 learners. R8 gave two fixed teachers per learner and labels to three learners. M7 gave one fixed teacher and labels to all twelve. The timing ratio therefore reflects differences in both hardware and training.
+
+For planning, we multiplied the [original per-job estimates](https://github.com/ikoutis/dml/blob/ef9bea961309eb84f65439787d3a821bc8b95e1d/dev-communication/d024/runs.csv) by 7.4444 / 6.0295 ≈ 1.235. The largest uncertainty is the sequential sweep with all 11 peers. Use the first four jobs below to replace the twelve-learner estimates with D-024 timings.
 
 ## What stays fixed
 
@@ -50,7 +56,7 @@ Use the trainer on `master` as reviewed at [7ac10ee](https://github.com/ikoutis/
 
 ## How to run on Wulver
 
-Run all commands from the **repository root** on a checkout of `master` containing D-024. Record the commit. Check for any trainer changes since the reviewed version before submitting. The launcher uses the full A100 settings from [R5](../../slurm/r5_uniform_sampling.sbatch), with one GPU, eight CPUs, 32 GB RAM and a 48-hour limit per task. Confirm that the account and QoS are available to you. Use the same GPU class for both schedules wherever possible.
+Run all commands from the **repository root** on a checkout of `master` containing D-024. Record the commit. Check for any trainer changes since the reviewed version before submitting. The launcher uses the [R8 resource settings](../../slurm/r8_fixed_random_graph.sbatch) on the `gpu` partition. Each task requests `--gres=gpu:a100_20g:1`, six CPUs, 32 GB of host RAM and a 24-hour time limit on account `dept_dms` with QoS `high_dept_dms`. Keep the same slice type for both schedules. The launcher writes the CUDA device name and visible memory to the job log.
 
 ### 1. Check the archive and stage the data on the login node
 
@@ -79,30 +85,35 @@ Expect 35 validated runs and four estimates matching the three rows and the eigh
 
 ### 2. Validate the largest cohort before submitting the rest
 
-Start with seed 6 at twelve learners under both schedules and both teacher choices. These four full runs count toward the 75. They check GPU memory, file naming, checkpointing and matched partners. Record the array ID returned by `sbatch`.
+Start with seed 6 at twelve learners under both schedules and both teacher choices. These four 200-epoch runs count toward the 75. Task 30 runs the sequential sweep with all 11 peers. Check that it fits on a single 20 GB slice. Record the array ID returned by `sbatch`.
 
 ```bash
 sbatch --array=25,30,40,50%4 dev-communication/d024/launch.sbatch
 ```
 
-Once all four finish, run the check below. It compares the actual unordered pairs at every epoch across the two rotating runs. Each learner must appear exactly once per epoch. It also checks the training settings and the uninterrupted epoch sequence 0–199. Release the other 71 tasks after the check passes, regardless of the observed accuracies.
+Once all four finish, check the device and memory in their logs and run the command below. It verifies epochs 0–199, the training settings and the same reciprocal pairs in each epoch across schedules. It also prints the four observed training times and updates the budget for all 35 twelve-learner jobs. The two- and eight-learner estimates stay fixed.
 
 ```bash
-python dev-communication/d024/report.py check 25 30 40 50 &&
-    sbatch --array=0-24,26-29,31-39,41-49,51-74%6 dev-communication/d024/launch.sbatch
+python dev-communication/d024/report.py check 25 30 40 50
 ```
 
-The `%6` cap limits concurrent jobs. Adjust it to the allocation. Keep task numbers unchanged. Every new run uses `--run_tag d024` under `results/campaign/d024_update_order/`. Logs are `results/logs/d024_<array>_<task>.log` and `.err`. The launcher checks CUDA availability and uses [the existing requeue helper](../../slurm/requeue_lib.sh) with checkpointing every ten epochs and `--resume`.
+If a job runs out of memory, preserve the logs and report its task ID before proceeding. Keep batch size 64 and the full cohort intact. After a successful check, release the other 71 tasks regardless of the observed accuracies.
+
+```bash
+sbatch --array=0-24,26-29,31-39,41-49,51-74%6 dev-communication/d024/launch.sbatch
+```
+
+The `%6` cap lets up to six tasks run concurrently on six MIG slices. Lower it if fewer slices are available. Keep task numbers unchanged. Every new run uses `--run_tag d024` under `results/campaign/d024_update_order/`. Logs are `results/logs/d024_<array>_<task>.log` and `.err`. The launcher checks CUDA availability and uses [the existing requeue helper](../../slurm/requeue_lib.sh) with checkpointing every two epochs and `--resume`.
 
 ### 3. Recover failed tasks and verify completion
 
 Check `squeue` before resubmitting. For each array, set `ARRAY_ID` to its job number and record the accounting output.
 
 ```bash
-sacct -j "$ARRAY_ID" --format=JobID,State,Elapsed,AllocTRES,ExitCode
+sacct -X -D -j "$ARRAY_ID" --format=JobID%26,State,Elapsed,ElapsedRaw,AllocTRES%80,ExitCode
 ```
 
-Replace `ID` below with the failed task number. Use one writer per task. For an interrupted run with the same configuration and an intact CSV prefix, resubmit just its ID with `sbatch --array=ID dev-communication/d024/launch.sbatch`. A run interrupted before its first checkpoint starts again at epoch 0. A final checkpoint cannot reconstruct missing earlier rows. If files disagree, preserve the affected run's files in a separate directory and restart that exact task cleanly. Record all retries, hardware changes and deviations. Keep checkpoints local.
+Sum `ElapsedRaw` across the allocated task attempts, including retries, and divide by 3,600 to get actual MIG slice-hours. Count each allocation once and exclude job steps. Replace `ID` below with the failed task number. Use one writer per task. For an interrupted run with the same configuration and an intact CSV prefix, resubmit just its ID with `sbatch --array=ID dev-communication/d024/launch.sbatch`. A run interrupted before its first checkpoint starts again at epoch 0. A final checkpoint cannot reconstruct missing earlier rows. If files disagree, preserve the affected run's files in a separate directory and restart that exact task cleanly. Record all retries, hardware changes and deviations. Keep checkpoints local.
 
 ## Analysis and reply
 
@@ -119,4 +130,4 @@ The script requires all 110 metrics files and checks the matching histories. It 
 3. Report the mean, sample standard deviation, signs and two-sided 95% paired Student interval across seeds for each contrast. The half-width is `t(0.975, n−1) × SD / sqrt(n)`. Use the interval for I to assess the difference between teacher choices. Overlap with zero leaves direction unresolved. Equivalence would require a prespecified tolerance.
 4. Show the full sample, seeds 1–5 and seeds 6 onward separately. At twelve learners, the full-peer pairs for 1–5 combine archived synchronous and new sequential runs. The 6–10 comparison trains both sides together. At eight learners, 6–10 provide an independent replication of the pattern that motivated this experiment. At two learners the new pairs are 6–15. Treat secondary intervals as descriptive, without multiple-comparison adjustment.
 
-**Please reply at the top of [the log](../log.md) citing [D-024].** Link the result commit or branch containing the new metrics, rotating matches and two analysis CSVs. Include the code revision, environment, GPU type, job IDs, actual GPU-hours including retries and any missing or repeated tasks. Lead with the twelve-learner result. Say whether the fresh eight-learner seeds reproduce the original pattern, how precise the two-learner estimate is, and whether the difference between teacher choices is resolved at either size. Report the outcome even if it goes against the prediction. Single-GPU training times document compute cost only. Distributed speedup would require a separate measurement.
+**Please reply at the top of [the log](../log.md) citing [D-024].** Link the result commit or branch containing the new metrics, rotating matches and two analysis CSVs. Include the code revision, environment, MIG profile, job IDs, actual slice-hours including retries and any missing or repeated tasks. Lead with the twelve-learner result. Say whether the fresh eight-learner seeds reproduce the original pattern, how precise the two-learner estimate is, and whether the difference between teacher choices is resolved at either size. Report the outcome even if it goes against the prediction. Single-slice training times document compute cost only. Distributed speedup would require a separate measurement.

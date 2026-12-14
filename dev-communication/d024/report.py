@@ -126,6 +126,26 @@ def report(scores, archive):
                 writer.writerows(data)
 
 
+def pilot_budget(pilots):
+    """Replace the K=12 forecasts with observed hours for each schedule and arm."""
+    observed = {}
+    for r in pilots:
+        with Path(r["metrics"]).open(newline="") as f:
+            seconds = [float(x["epoch_seconds"]) for x in csv.DictReader(f)]
+        require(all(math.isfinite(t) and t > 0 for t in seconds), r["name"])
+        hours = sum(seconds) / 3600
+        observed[r["arm"], r["update_order"]] = hours
+        print(f"Task {r['task']} | {r['arm']} {r['update_order']} | {hours:.2f} slice-hours")
+    total = 0.0
+    for r in plan():
+        if r["task"]:
+            total += (observed[r["arm"], r["update_order"]] if r["K"] == "12"
+                      else float(r["additional_mig_slice_hours"]))
+    left = total - sum(observed.values())
+    print(f"Updated estimate for 75 tasks: {total:.1f} MIG slice-hours, "
+          f"including {left:.1f} for the remaining 71. Excludes retries and overhead.")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode", choices=["archive", "check", "final"])
@@ -149,6 +169,8 @@ def main():
     print(f"Validated {len(scores)} runs.")
     if args.mode != "check":
         report(scores, args.mode == "archive")
+    elif set(args.ids) == {25, 30, 40, 50}:
+        pilot_budget(runs)
 
 
 if __name__ == "__main__":

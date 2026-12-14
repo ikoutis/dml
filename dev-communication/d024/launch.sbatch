@@ -1,17 +1,18 @@
 #!/bin/bash -l
-# D-024. Submit explicit task IDs from the repository root. See README.md.
+# D-024. One A100 20 GB MIG slice per cohort, as in R8.
+# Submit the two arrays from the repository root. See README.md.
 #SBATCH --job-name=dml_d024
 #SBATCH --output=results/logs/d024_%A_%a.log
 #SBATCH --error=results/logs/d024_%A_%a.err
 #SBATCH --partition=gpu
-#SBATCH --qos=low
-#SBATCH --account=ikoutis
+#SBATCH --qos=high_dept_dms
+#SBATCH --account=dept_dms
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=8
+#SBATCH --cpus-per-task=6
 #SBATCH --mem=32G
-#SBATCH --gres=gpu:a100:1
-#SBATCH --time=48:00:00
+#SBATCH --gres=gpu:a100_20g:1
+#SBATCH --time=24:00:00
 #SBATCH --signal=B:USR1@1800
 #SBATCH --requeue
 #SBATCH --open-mode=append
@@ -53,7 +54,8 @@ import sys, torch, torchvision, numpy
 if not torch.cuda.is_available():
     sys.exit("CUDA unavailable. Refusing CPU fallback.")
 print(sys.version, torch.__version__, torchvision.__version__, numpy.__version__,
-      torch.version.cuda, torch.cuda.get_device_name(0))
+      torch.version.cuda, torch.cuda.get_device_name(0),
+      f"{torch.cuda.get_device_properties(0).total_memory / 2**30:.2f} GiB visible")
 PY
 run_with_requeue python -m src.run_experiment \
     --dataset cifar100 --data_dir data --split_seed 0 --n_valid 5000 \
@@ -62,6 +64,6 @@ run_with_requeue python -m src.run_experiment \
     --lr 0.1 --momentum 0.9 --weight_decay 0.0005 --nesterov true \
     --lr_step 60 --lr_gamma 0.1 --kd_T 1 --kd_scale 1 --label_noise_rate 0 \
     --seed "$seed" --device cuda --output_dir "$out" --run_tag d024 \
-    --checkpoint_every 10 --resume --verbose
+    --checkpoint_every 2 --resume --verbose
 python "$plan/report.py" check "$id"
 echo "D-024 task $id complete | $(date -Is)"
