@@ -10,6 +10,18 @@ section at the top; for a reply, cite the entry you are answering.
 
 ---
 
+## 2026-12-13 — Task [D-024]: R4 follow-up on synchronous and sequential updates
+
+**For Azadeh · Planned.** Please run the [full protocol for the TMLR schedule comparison](d024/README.md) on `master`. The [manifest](d024/runs.csv) lists 35 runs to reuse and 75 new jobs. We estimate 446 GPU-hours and suggest allowing 550 for variation and retries.
+
+With eight learners and all seven peers as teachers, synchronous updates improved mean final accuracy by 0.47 percentage points over the sequential sweep in our first five seeds. With one rotating peer the estimate was 0.10 points. The difference between those effects is still uncertain. The main question is whether the full-peer advantage persists with **twelve learners**. We also want an independent replication at eight, a more precise estimate at two, and a direct comparison of the schedule effects with all peers and with one rotating peer.
+
+Start with the archive check in the protocol. Use the [D-024 launcher](d024/launch.sbatch) for the four twelve-learner runs at seed 6, then validate them before releasing the other 71 tasks. All new runs go under `results/campaign/d024_update_order/` with `--run_tag d024`. Leave the original R4 files intact.
+
+Please reply here citing **[D-024]** with the results branch or commit, the [paired analysis](d024/report.py), actual GPU-hours and any deviations. Use **synchronous minus sequential** throughout. Report the fresh pairs separately alongside the pooled results.
+
+---
+
 ## 2026-07-28 — Task [D-018]: R3 — the byte-matched temporally sparse dense baseline
 
 The paper's efficiency claim currently rests on a comparison that is not yet
