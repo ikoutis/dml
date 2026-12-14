@@ -10,6 +10,16 @@ section at the top; for a reply, cite the entry you are answering.
 
 ---
 
+## 2026-12-14 — Task [D-025]: One uniformly sampled teacher as the cohort grows
+
+**For Azadeh · Planned.** Please run [D-025](d025/README.md) as a separate experiment on `master`. For Figure 2(B) we want to measure how far one uniformly sampled teacher falls behind full-peer DML, if at all, as the number of learners grows. We have the endpoints at two and twelve learners. The existing intermediate points use disagreement matching.
+
+The [ten new runs](d025/runs.csv) use four and eight ResNet-32 learners on clean CIFAR-100, with seeds 1–5 at each size. At every synchronous update, each learner independently draws one of its peers uniformly. D-024’s one-teacher runs use reciprocal pairs held for an epoch. **Keep D-024 and its job IDs unchanged.**
+
+Please check the ten archived full-peer runs, then submit the [D-025 array](d025/launch.sbatch) on Wulver with one 20 GB A100 MIG slice per task. Allow about 45 slice-hours including a margin for retries. Reply here citing [D-025] with the metrics, [paired analysis](d025/report.py), job IDs and actual slice-hours. Report the mean final accuracy of each method and the paired difference with its 95% interval at each cohort size.
+
+---
+
 ## 2026-12-13 — Task [D-024]: R4 follow-up on synchronous and sequential updates
 
 **For Azadeh · Planned.** Please run the [full protocol for the TMLR schedule comparison](d024/README.md) on `master`. The [manifest](d024/runs.csv) lists 35 runs to reuse and 75 new jobs. Use the [R8 configuration](../slurm/r8_fixed_random_graph.sbatch) with one 20 GB A100 MIG slice per task. We estimate about 550 slice-hours and suggest allowing 660 for variation and retries. With six slices available, the two stages should take about 4¼ days plus queueing and review time.
