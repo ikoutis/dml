@@ -131,3 +131,12 @@ The script requires all 110 metrics files and checks the matching histories. It 
 4. Show the full sample, seeds 1–5 and seeds 6 onward separately. At twelve learners, the full-peer pairs for 1–5 combine archived synchronous and new sequential runs. The 6–10 comparison trains both sides together. At eight learners, 6–10 provide an independent replication of the pattern that motivated this experiment. At two learners the new pairs are 6–15. Treat secondary intervals as descriptive, without multiple-comparison adjustment.
 
 **Please reply at the top of [the log](../log.md) citing [D-024].** Link the result commit or branch containing the new metrics, rotating matches and two analysis CSVs. Include the code revision, environment, MIG profile, job IDs, actual slice-hours including retries and any missing or repeated tasks. Lead with the twelve-learner result. Say whether the fresh eight-learner seeds reproduce the original pattern, how precise the two-learner estimate is, and whether the difference between teacher choices is resolved at either size. Report the outcome even if it goes against the prediction. Single-slice training times document compute cost only. Distributed speedup would require a separate measurement.
+
+## Status
+
+**14 December 2026.** Wulver checkout at `fc2633b`, no changes to `src` since `7ac10ee`. CIFAR-100 staged.
+
+- **Pilot submitted:** job `1780022`, tasks 25, 30, 40, 50 (seed 6, twelve learners), QoS `high_dept_dms`, one `a100_20g` slice each.
+- **Pending (`Priority`):** all 16 `a100_20g` slices are held by another user's jobs. Slurm estimates a start on 15 December at 19:04.
+- **Archive check:** `report.py archive` fails on the cluster's Python 3.11, because argparse rejects an empty `ids` list when `choices` is set. The same check on this commit elsewhere validated 35 runs and reproduced the four estimates. Fixed in `report.py` by validating task IDs manually. `check` with task IDs was unaffected.
+- **Next:** run `report.py check 25 30 40 50` after the pilot, then release the remaining 71 tasks.

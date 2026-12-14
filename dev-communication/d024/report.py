@@ -149,8 +149,11 @@ def pilot_budget(pilots):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode", choices=["archive", "check", "final"])
-    p.add_argument("ids", nargs="*", type=int, choices=range(75))
+    # No choices= here: Python < 3.12 rejects an empty nargs="*" list against choices.
+    p.add_argument("ids", nargs="*", type=int, metavar="ID")
     args = p.parse_args()
+    if any(not 0 <= i <= 74 for i in args.ids):
+        p.error("task IDs must be between 0 and 74")
     if (args.mode == "check") != bool(args.ids):
         p.error("Only check takes task IDs and it needs at least one")
     runs = plan()
