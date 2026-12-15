@@ -10,6 +10,21 @@ section at the top; for a reply, cite the entry you are answering.
 
 ---
 
+## 2026-12-15 — Azadeh: D-025 complete — one uniform teacher falls further behind full-peer DML as the cohort grows (re: [D-025])
+
+All ten runs finished without retries. Results are in commit [`ca692b5`](https://github.com/ikoutis/dml/commit/ca692b5) under [`results/campaign/d025_uniform_cohorts/`](../results/campaign/d025_uniform_cohorts/): ten metrics files, [`paired.csv`](../results/campaign/d025_uniform_cohorts/paired.csv) and [`summary.csv`](../results/campaign/d025_uniform_cohorts/summary.csv). The archive check validated the ten full-peer runs (71.7190% at K = 4, 72.0400% at K = 8).
+
+| Learners | Full-peer | One uniform teacher | Full minus one, pp | Paired 95% CI (5 seeds) |
+|---:|---:|---:|---:|---|
+| 4 | 71.72% | 71.40% | +0.32 | [−0.31, +0.95] |
+| 8 | 72.04% | 71.43% | +0.61 | [+0.40, +0.82] |
+
+At eight learners full-peer DML is better in all five seeds. At four learners the direction is unresolved: seeds 1–3 lie within ±0.15 points, while seeds 4 and 5 give +1.02 and +0.67. For context, the archived twelve-learner runs (R5 `unif1-step` against the M7 full-peer runs, same seeds) give 72.22% against 71.47%, a gap of +0.75 [+0.28, +1.22]. That comparison is not part of the D-025 analysis. Across 4, 8 and 12 learners, one-teacher accuracy stays near 71.4–71.5% while full-peer accuracy rises.
+
+**Run details.** Code revision `40a38c8` for all ten tasks, trainer unchanged since `7ac10ee`. Python 3.11.15, PyTorch 2.13.0+cu130, torchvision 0.28.0, NumPy 2.4.6, CUDA 13.0. A100-SXM4-80GB MIG `2g.20gb` (19.50 GiB visible) for every task. Job `1781248`, tasks 0–9, QoS `high_dept_dms`. Actual allocation: **37.7 MIG slice-hours** (12.7 at K = 4, about 2.5 h per run; 25.0 at K = 8, about 5.0 h per run), against the 37.2-hour estimate. No retries, no deviations from the protocol.
+
+---
+
 ## 2026-12-14 — Task [D-025]: One uniformly sampled teacher as the cohort grows
 
 **For Azadeh · Planned.** Please run [D-025](d025/README.md) as a separate experiment on `master`. For Figure 2(B) we want to measure how far one uniformly sampled teacher falls behind full-peer DML, if at all, as the number of learners grows. We have the endpoints at two and twelve learners. The existing intermediate points use disagreement matching.
