@@ -1,0 +1,10 @@
+task,policy,seed,rematch_every_epochs,metrics,archive_metrics
+0,reassigned,1,1,results/campaign/d026_equal_weights/resnet32x12_cifar100_K12_rand2-unif-lab0-1-2_seed0001_d026_metrics.csv,results/suite/r7_partial_supervision/resnet32x12_cifar100_K12_rand2-lab0-1-2_seed0001_d022_metrics.csv
+1,reassigned,2,1,results/campaign/d026_equal_weights/resnet32x12_cifar100_K12_rand2-unif-lab0-1-2_seed0002_d026_metrics.csv,results/suite/r7_partial_supervision/resnet32x12_cifar100_K12_rand2-lab0-1-2_seed0002_d022_metrics.csv
+2,reassigned,3,1,results/campaign/d026_equal_weights/resnet32x12_cifar100_K12_rand2-unif-lab0-1-2_seed0003_d026_metrics.csv,results/suite/r7_partial_supervision/resnet32x12_cifar100_K12_rand2-lab0-1-2_seed0003_d022_metrics.csv
+3,fixed,1,0,results/campaign/d026_equal_weights/resnet32x12_cifar100_K12_rand2-unif-static-lab0-1-2_seed0001_d026_metrics.csv,results/suite/r7_partial_supervision/resnet32x12_cifar100_K12_rand2-static-lab0-1-2_seed0001_d023_metrics.csv
+4,fixed,2,0,results/campaign/d026_equal_weights/resnet32x12_cifar100_K12_rand2-unif-static-lab0-1-2_seed0002_d026_metrics.csv,results/suite/r7_partial_supervision/resnet32x12_cifar100_K12_rand2-static-lab0-1-2_seed0002_d023_metrics.csv
+5,fixed,3,0,results/campaign/d026_equal_weights/resnet32x12_cifar100_K12_rand2-unif-static-lab0-1-2_seed0003_d026_metrics.csv,results/suite/r7_partial_supervision/resnet32x12_cifar100_K12_rand2-static-lab0-1-2_seed0003_d023_metrics.csv
+6,fixed,4,0,results/campaign/d026_equal_weights/resnet32x12_cifar100_K12_rand2-unif-static-lab0-1-2_seed0004_d026_metrics.csv,results/suite/r7_partial_supervision/resnet32x12_cifar100_K12_rand2-static-lab0-1-2_seed0004_d023_metrics.csv
+7,fixed,5,0,results/campaign/d026_equal_weights/resnet32x12_cifar100_K12_rand2-unif-static-lab0-1-2_seed0005_d026_metrics.csv,results/suite/r7_partial_supervision/resnet32x12_cifar100_K12_rand2-static-lab0-1-2_seed0005_d023_metrics.csv
+8,fixed,6,0,results/campaign/d026_equal_weights/resnet32x12_cifar100_K12_rand2-unif-static-lab0-1-2_seed0006_d026_metrics.csv,results/suite/r7_partial_supervision/resnet32x12_cifar100_K12_rand2-static-lab0-1-2_seed0006_d023_metrics.csv

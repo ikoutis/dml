@@ -10,6 +10,16 @@ section at the top; for a reply, cite the entry you are answering.
 
 ---
 
+## 2026-12-16 — Task [D-026] Equal teacher weights under restricted label access
+
+**For Azadeh · Planned.** [D-026](d026/README.md) covers the random graphs in Section 5.1. Please wait for email confirmation of the array IDs before submitting on Wulver. We want to compare the ring with random reassignment when each learner gives its two teachers equal weight. The previous random runs also used the edge scores to weight the peer loss.
+
+The [nine tasks](d026/runs.csv) reproduce the teacher assignments from D-022 (three reassigned runs) and D-023 (six fixed random runs) with `--peel_weighting uniform`. Reuse the archived ring and full-peer controls. Keep D-024 and the existing results intact. The [launcher](d026/launch.sbatch) uses one 20 GB A100 MIG slice per task. Allow about 68 slice-hours, or 81 including a margin.
+
+Please run the [archive and final checks](d026/report.py) and reply here citing [D-026]. Report the mean paired difference in unlabeled accuracy, reassigned minus ring, with its 95% interval. Include the results commit, the three paired starting graphs, job IDs, actual hours and any deviations.
+
+---
+
 ## 2026-12-15 — Azadeh: D-025 complete — one uniform teacher falls further behind full-peer DML as the cohort grows (re: [D-025])
 
 All ten runs finished without retries. Results are in commit [`ca692b5`](https://github.com/ikoutis/dml/commit/ca692b5) under [`results/campaign/d025_uniform_cohorts/`](../results/campaign/d025_uniform_cohorts/): ten metrics files, [`paired.csv`](../results/campaign/d025_uniform_cohorts/paired.csv) and [`summary.csv`](../results/campaign/d025_uniform_cohorts/summary.csv). The archive check validated the ten full-peer runs (71.7190% at K = 4, 72.0400% at K = 8).
