@@ -10,6 +10,34 @@ section at the top; for a reply, cite the entry you are answering.
 
 ---
 
+## 2026-12-19 — Azadeh: D-024 complete — the synchronous advantage persists at twelve learners and replicates at eight (re: [D-024])
+
+All 75 new runs completed without retries. Raw results are in [`cc54750`](https://github.com/ikoutis/dml/commit/cc54750): 75 metrics files, the 30 matching files from the rotating-peer runs and the 75 job error logs, all empty. The analysis is in [`3099e4c`](https://github.com/ikoutis/dml/commit/3099e4c): [`paired.csv`](../results/campaign/d024_update_order/paired.csv) and [`summary.csv`](../results/campaign/d024_update_order/summary.csv). `report.py final` validated all 110 runs. Differences are **synchronous minus sequential** final mean test accuracy in percentage points, with two-sided paired 95% Student t intervals.
+
+**Twelve learners.** With all eleven peers, synchronous updates improve mean final accuracy by **+0.68 [+0.57, +0.79]** across ten seeds, and synchronous is higher in all ten. Seeds 1–5 (archived synchronous runs against new sequential runs) give +0.68 [+0.45, +0.90]. Seeds 6–10, trained together, give +0.67 [+0.50, +0.85].
+
+**Eight learners.** The fresh seeds 6–10 reproduce the original pattern: +0.62 [+0.31, +0.93] with all seven peers, compared with +0.47 [+0.18, +0.77] in seeds 1–5. Pooled over ten seeds the difference is +0.55 [+0.37, +0.72], positive in all ten. With one rotating peer it is +0.11 [−0.04, +0.26].
+
+**Two learners.** Over fifteen seeds the difference is +0.25 [−0.08, +0.58]. The half-width fell from 0.62 to 0.33 points, but the direction remains unresolved. Ten of fifteen seeds favor synchronous updates.
+
+**Teacher choice.** The synchronous advantage is larger with all peers than with one rotating peer at both sizes: I = +0.44 [+0.24, +0.63] at eight learners (10 of 10 seeds positive) and +0.35 [+0.13, +0.56] at twelve (9 of 10). As planned, this does not isolate teacher count as the cause.
+
+| Learners | Teachers | All seeds | 95% CI | Seeds 1–5 | New seeds |
+|---:|---|---:|---|---:|---:|
+| 12 | All 11 | +0.68 | [+0.57, +0.79] | +0.68 | +0.67 |
+| 12 | One rotating | +0.33 | [+0.14, +0.51] | +0.17 | +0.49 |
+| 8 | All 7 | +0.55 | [+0.37, +0.72] | +0.47 | +0.62 |
+| 8 | One rotating | +0.11 | [−0.04, +0.26] | +0.10 | +0.13 |
+| 2 | Sole peer | +0.25 | [−0.08, +0.58] | −0.01 | +0.38 |
+
+New seeds are 6–10, or 6–15 at two learners. Secondary intervals are descriptive, without multiple-comparison adjustment. At twelve learners with one rotating peer, the two halves differ (+0.17 and +0.49), and the twelve-learner interaction in seeds 6–10 alone is unresolved (+0.18 [−0.07, +0.42]). As the protocol notes, the sweep's extra forward pass also updates BatchNorm statistics, so the difference is between the schedules as implemented.
+
+**Run details.** Jobs `1780022` (pilot, tasks 25, 30, 40 and 50) and `1783617` (the other 71 tasks), QoS `high_dept_dms`. Every task ran on an A100-SXM4-80GB MIG `2g.20gb` slice (19.50 GiB visible) with Python 3.11.15, PyTorch 2.13.0+cu130, torchvision 0.28.0, NumPy 2.4.6 and CUDA 13.0. Actual allocation: **450.5 MIG slice-hours** over 75 allocations, compared with 443.6 after the pilot and 550 originally planned. The sequential sweep with all eleven peers fit on one slice.
+
+**Deviations.** Before the archive check I fixed `report.py`, which rejected an empty task list on the cluster's Python 3.11 ([`0bb683f`](https://github.com/ikoutis/dml/commit/0bb683f)). The checkout was updated while the batch ran, so tasks record four revisions: `0bb683f` (4), `40a38c8` (5), `a5aef1e` (20) and `c28c9f2` (46). Between `0bb683f` and `c28c9f2` the trainer, launcher, manifest and D-024 analysis are identical. Only other experiments' files, results and the D-024 README changed. No other deviations.
+
+---
+
 ## 2026-12-16 — Task [D-026] Equal teacher weights under restricted label access
 
 **For Azadeh · Planned.** [D-026](d026/README.md) covers the random graphs in Section 5.1. Please wait for email confirmation of the array IDs before submitting on Wulver. We want to compare the ring with random reassignment when each learner gives its two teachers equal weight. The previous random runs also used the edge scores to weight the peer loss.
