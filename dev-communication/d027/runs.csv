@@ -1,0 +1,16 @@
+task,d013_task,arm_label,seed,graph,archive_rows,archive_metrics,metrics
+0,40,dml,1,complete,362,results/suite/m7l_lenet/lenetx12_cifar100_K12_dml_seed0001_d013_metrics.csv,results/campaign/d027_lenet/task-00/lenetx12_cifar100_K12_dml_seed0001_d027_metrics.csv
+1,41,dml,2,complete,365,results/suite/m7l_lenet/lenetx12_cifar100_K12_dml_seed0002_d013_metrics.csv,results/campaign/d027_lenet/task-01/lenetx12_cifar100_K12_dml_seed0002_d027_metrics.csv
+2,42,dml,3,complete,359,results/suite/m7l_lenet/lenetx12_cifar100_K12_dml_seed0003_d013_metrics.csv,results/campaign/d027_lenet/task-02/lenetx12_cifar100_K12_dml_seed0003_d027_metrics.csv
+3,43,dml,4,complete,358,results/suite/m7l_lenet/lenetx12_cifar100_K12_dml_seed0004_d013_metrics.csv,results/campaign/d027_lenet/task-03/lenetx12_cifar100_K12_dml_seed0004_d027_metrics.csv
+4,44,dml,5,complete,362,results/suite/m7l_lenet/lenetx12_cifar100_K12_dml_seed0005_d013_metrics.csv,results/campaign/d027_lenet/task-04/lenetx12_cifar100_K12_dml_seed0005_d027_metrics.csv
+5,21,topo-prism,2,prism,332,results/suite/m7l_lenet/lenetx12_cifar100_K12_topo-prism_seed0002_d013_metrics.csv,results/campaign/d027_lenet/task-05/lenetx12_cifar100_K12_topo-prism_seed0002_d027_metrics.csv
+6,31,topo-clusters2,2,clusters:2,219,results/suite/m7l_lenet/lenetx12_cifar100_K12_topo-clusters2_seed0002_d013_metrics.csv,results/campaign/d027_lenet/task-06/lenetx12_cifar100_K12_topo-clusters2_seed0002_d027_metrics.csv
+7,32,topo-clusters2,3,clusters:2,213,results/suite/m7l_lenet/lenetx12_cifar100_K12_topo-clusters2_seed0003_d013_metrics.csv,results/campaign/d027_lenet/task-07/lenetx12_cifar100_K12_topo-clusters2_seed0003_d027_metrics.csv
+8,33,topo-clusters2,4,clusters:2,252,results/suite/m7l_lenet/lenetx12_cifar100_K12_topo-clusters2_seed0004_d013_metrics.csv,results/campaign/d027_lenet/task-08/lenetx12_cifar100_K12_topo-clusters2_seed0004_d027_metrics.csv
+9,34,topo-clusters2,5,clusters:2,246,results/suite/m7l_lenet/lenetx12_cifar100_K12_topo-clusters2_seed0005_d013_metrics.csv,results/campaign/d027_lenet/task-09/lenetx12_cifar100_K12_topo-clusters2_seed0005_d027_metrics.csv
+10,35,topo-clusters4,1,clusters:4,284,results/suite/m7l_lenet/lenetx12_cifar100_K12_topo-clusters4_seed0001_d013_metrics.csv,results/campaign/d027_lenet/task-10/lenetx12_cifar100_K12_topo-clusters4_seed0001_d027_metrics.csv
+11,36,topo-clusters4,2,clusters:4,298,results/suite/m7l_lenet/lenetx12_cifar100_K12_topo-clusters4_seed0002_d013_metrics.csv,results/campaign/d027_lenet/task-11/lenetx12_cifar100_K12_topo-clusters4_seed0002_d027_metrics.csv
+12,37,topo-clusters4,3,clusters:4,295,results/suite/m7l_lenet/lenetx12_cifar100_K12_topo-clusters4_seed0003_d013_metrics.csv,results/campaign/d027_lenet/task-12/lenetx12_cifar100_K12_topo-clusters4_seed0003_d027_metrics.csv
+13,38,topo-clusters4,4,clusters:4,313,results/suite/m7l_lenet/lenetx12_cifar100_K12_topo-clusters4_seed0004_d013_metrics.csv,results/campaign/d027_lenet/task-13/lenetx12_cifar100_K12_topo-clusters4_seed0004_d027_metrics.csv
+14,39,topo-clusters4,5,clusters:4,312,results/suite/m7l_lenet/lenetx12_cifar100_K12_topo-clusters4_seed0005_d013_metrics.csv,results/campaign/d027_lenet/task-14/lenetx12_cifar100_K12_topo-clusters4_seed0005_d027_metrics.csv

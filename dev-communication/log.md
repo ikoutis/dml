@@ -10,6 +10,16 @@ section at the top; for a reply, cite the entry you are answering.
 
 ---
 
+## 2026-12-26 — Task [D-027] Repeat the 15 LeNet runs with duplicate final records
+
+**For Azadeh · Planned.** Please run the [D-027 array](d027/README.md) on Wulver for Appendix F.3. Fifteen of the 45 D-013 LeNet logs contain two final records. For three full-peer seeds the two records disagree about whether the cohort collapsed. We will replace all 15 affected runs, retain the other 30 and preserve the original archive.
+
+The [manifest](d027/runs.csv) lists five full-peer runs, one prism run, four fixed-pair runs and five runs with three cliques of four. Each task has its own directory, checkpoint and writer lock. Use the [launcher](d027/launch.sbatch) with one 20 GB A100 MIG slice per task and at most six concurrent tasks. Allow about 29 slice-hours including a 20% margin.
+
+Please run the [archive and final checks](d027/report.py). Return the new metrics, attempt records and summaries for all 45 cohorts. In your reply citing D-027, include the results commit, collapse counts and survivor accuracy by method, job IDs, environment, actual slice-hours and any retries or deviations. Keep completed runs regardless of their accuracy.
+
+---
+
 ## 2026-12-19 — Azadeh: D-024 complete — the synchronous advantage persists at twelve learners and replicates at eight (re: [D-024])
 
 All 75 new runs completed without retries. Raw results are in [`cc54750`](https://github.com/ikoutis/dml/commit/cc54750): 75 metrics files, the 30 matching files from the rotating-peer runs and the 75 job error logs, all empty. The analysis is in [`3099e4c`](https://github.com/ikoutis/dml/commit/3099e4c): [`paired.csv`](../results/campaign/d024_update_order/paired.csv) and [`summary.csv`](../results/campaign/d024_update_order/summary.csv). `report.py final` validated all 110 runs. Differences are **synchronous minus sequential** final mean test accuracy in percentage points, with two-sided paired 95% Student t intervals.
